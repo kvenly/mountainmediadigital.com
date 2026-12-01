@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Support / Golf Ledger</title>
+<meta name="description" content="Golf Ledger support. Contact, FAQ, how to restore the $4.99 purchase, and how to report a scoring or parse problem.">
+<link rel="canonical" href="https://mountainmediadigital.com/golf-ledger/support/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F2ED" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Golf Ledger">
+<meta property="og:title" content="Support / Golf Ledger">
+<meta property="og:description" content="Golf Ledger support. Contact, FAQ, how to restore the $4.99 purchase, and how to report a scoring or parse problem.">
+<meta property="og:url" content="https://mountainmediadigital.com/golf-ledger/support/">
+<meta property="og:image" content="https://mountainmediadigital.com/golf-ledger/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Golf Ledger app icon beside a scorecard row: Hole 7, par 4, score 5, 2 putts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/golf-ledger/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/golf-ledger/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/golf-ledger/apple-touch-icon.png">
+<link rel="stylesheet" href="/golf-ledger/gl.css">
+<style>
+  .doc { padding-block: var(--s9) var(--s8); }
+  .doc-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s5); row-gap: var(--s4); padding-bottom: var(--s7); border-bottom: 1px solid var(--ink); }
+  .doc-head > * { grid-column: 4 / -1; }
+  .doc-head .label { grid-column: 1 / span 3; grid-row: 1; align-self: end; padding-bottom: 0.9em; }
+  .doc-head .meta { font-size: 15px; color: var(--graphite); }
+  .clause { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s5); row-gap: var(--s3); padding-block: var(--s6); border-bottom: 1px solid var(--rule); }
+  .clause h2 { grid-column: 1 / span 3; font-size: 17px; line-height: 26px; font-weight: 600; letter-spacing: 0; display: flex; gap: var(--s3); }
+  .clause h2 .n { color: var(--graphite); font-weight: 600; flex: none; min-width: 1.6em; }
+  .clause .body { grid-column: 4 / span 7; display: grid; gap: var(--s4); }
+  .clause .body p { max-width: 38em; }
+  .clause .body p.dim { color: var(--graphite); font-size: 15px; line-height: 22px; }
+  .clause .body strong { font-weight: 600; }
+  .clause .body a { text-decoration-color: var(--graphite); }
+  .clause .body a:hover { text-decoration-color: currentColor; }
+  .doc-foot { padding-top: var(--s6); display: flex; flex-wrap: wrap; gap: 0 var(--s5); }
+  .doc-foot a { font-weight: 600; text-decoration-color: var(--rule); display: inline-flex; align-items: center; min-height: 44px; }
+  .doc-foot a:hover { text-decoration-color: currentColor; }
+  /* Same FAQ accordion as /golf-ledger/#faq. Keep the wording in sync with that page and its JSON-LD. */
+  .faq { border-top: 1px solid var(--ink); }
+  .faq details { border-bottom: 1px solid var(--rule); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--s4); padding: 18px 0; font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: ""; flex: none; width: 12px; height: 12px; background: linear-gradient(currentColor, currentColor) center / 12px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 12px no-repeat; color: var(--graphite); }
+  .faq details[open] summary::after { background: linear-gradient(currentColor, currentColor) center / 12px 1.5px no-repeat; }
+  .faq summary:focus-visible { outline-offset: -2px; }
+  .faq p { padding: 0 0 var(--s5); color: var(--graphite); max-width: 36em; }
+  .clause .body.faq { gap: 0; }
+  @media (max-width: 860px) {
+    .doc { padding-block: var(--s7) var(--s7); }
+    .doc-head > *, .doc-head .label { grid-column: 1 / -1; grid-row: auto; padding-top: 0; }
+    .clause { padding-block: var(--s5); }
+    .clause h2, .clause .body { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/golf-ledger/" aria-label="Golf Ledger home">
+      <svg class="mark" viewBox="208 208 608 608" aria-hidden="true" focusable="false"><rect class="p" x="208" y="208" width="608" height="608"/><rect class="s" x="288" y="288" width="448" height="448" fill="none" stroke-width="40"/><path class="i" d="M402.46 578.6V542.91L518.41 380H546.77V425.22H530.9L448.09 541.72V542.08H609.54V578.6ZM531.17 636V380H574.2V636Z"/><circle class="d" cx="672" cy="352" r="34"/></svg>
+      <span>Golf Ledger</span>
+    </a>
+    <nav class="nav" aria-label="Golf Ledger">
+      <a href="/golf-ledger/">The app</a>
+      <a href="/golf-ledger/privacy/">Privacy</a>
+      <a href="/golf-ledger/terms/">Terms</a>
+      <a href="/golf-ledger/support/" aria-current="page">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="wrap">
+    <header class="doc-head">
+      <p class="label">Golf Ledger</p>
+      <h1>Support.</h1>
+      <p class="meta">Updated November 30, 2026</p>
+    </header>
+
+    <section class="clause" aria-labelledby="s1">
+      <h2 id="s1"><span class="n" aria-hidden="true">01</span><span>Contact</span></h2>
+      <div class="body">
+        <p>Questions about Golf Ledger? Email <a href="mailto:support@mountainmediadigital.com">support@mountainmediadigital.com</a>.</p>
+      </div>
+    </section>
+
+    <section class="clause" aria-labelledby="s2">
+      <h2 id="s2"><span class="n" aria-hidden="true">02</span><span>Questions</span></h2>
+      <!-- Keep this FAQ wording in sync with /golf-ledger/ (index.html #faq and the FAQPage JSON-LD). -->
+      <div class="body faq">
+        <details><summary>Do I need an account?</summary><p>No. There is no account and no sign-in.</p></details>
+        <details><summary>What happens to my voice?</summary><p>Speech is turned into text on the iPhone while you record. The audio is never saved. Only the text note is kept with the hole.</p></details>
+        <details><summary>Which iPhones does it work on?</summary><p>Any iPhone that runs iOS 26. Voice notes work on all of them. On iPhones without Apple Intelligence, short phrases like &ldquo;Driver, fairway, 4&rdquo; read best.</p></details>
+        <details><summary>What does it cost?</summary><p>Your first two rounds are free. After that, a one-time $4.99 in-app purchase lets you keep starting new rounds. No subscription. Family Sharing is on. Saved rounds stay readable with or without the unlock.</p></details>
+        <details><summary>What language does it understand?</summary><p>US English.</p></details>
+        <details><summary>Is it on the App Store?</summary><p>Not yet. Golf Ledger is coming soon to the App Store.</p></details>
+      </div>
+    </section>
+
+    <section class="clause" aria-labelledby="s3">
+      <h2 id="s3"><span class="n" aria-hidden="true">03</span><span>Restore the $4.99 purchase</span></h2>
+      <div class="body">
+        <p>The $4.99 unlock is a one-time in-app purchase through Apple, not a subscription. Family Sharing is on. The purchase is tied to your Apple Account. Golf Ledger has no account of its own.</p>
+        <p>When you open the app, it checks this Apple Account for the purchase, including one shared with you through Family Sharing.</p>
+        <p>If the unlock does not come back, start a new round. After your two free rounds, the unlock screen appears. Tap <strong>Restore Purchases</strong> in the top right. If a purchase is found, the screen says <strong>Purchase restored</strong> and Golf Ledger is unlocked on this iPhone again. If none is found, it says <strong>No earlier purchase was found for this Apple Account</strong>.</p>
+        <p>Refunds go through Apple.</p>
+      </div>
+    </section>
+
+    <section class="clause" aria-labelledby="s4">
+      <h2 id="s4"><span class="n" aria-hidden="true">04</span><span>Report a scoring or parse problem</span></h2>
+      <div class="body">
+        <p>After you record a hole, the review card asks <strong>Read right?</strong> Use the thumbs-up control (<strong>Read right</strong>) or the thumbs-down control (<strong>Read wrong</strong>). If you mark it wrong, you can optionally fill in <strong>What was wrong?</strong></p>
+        <p>To share that history, open the rounds list and tap the ⓘ button. In the Golf Ledger sheet, tap <strong>Export feedback</strong>. That writes a JSON file with each note&rsquo;s transcript, what Golf Ledger read, your thumbs and fixes. It stays on this iPhone unless you share it. You can also touch and hold ⓘ and choose <strong>Export feedback</strong>.</p>
+        <p>Email <a href="mailto:support@mountainmediadigital.com">support@mountainmediadigital.com</a> with the course, the hole, and what you said, and attach the export if you can.</p>
+      </div>
+    </section>
+
+    <section class="clause" aria-labelledby="s5">
+      <h2 id="s5"><span class="n" aria-hidden="true">05</span><span>Privacy</span></h2>
+      <div class="body">
+        <p>Everything in Golf Ledger stays on your iPhone. There is no account and no sign-in. Speech is turned into text on the device, the audio is never saved, and only the text note is kept with the hole. We do not collect, store off your device, sell, or share personal data. See the <a href="/golf-ledger/privacy/">Privacy Policy</a>.</p>
+      </div>
+    </section>
+
+    <nav class="doc-foot" aria-label="Related">
+      <a href="/golf-ledger/privacy/">Privacy Policy</a>
+      <a href="/golf-ledger/terms/">Terms of Use</a>
+      <a href="/golf-ledger/">Golf Ledger</a>
+    </nav>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>&copy; 2026 Mountain Media Digital LLC &middot; La Conner, WA</p>
+    <nav aria-label="Footer">
+      <a href="/golf-ledger/privacy/">Privacy</a>
+      <a href="/golf-ledger/terms/">Terms</a>
+      <a href="/golf-ledger/support/">Support</a>
+      <a href="mailto:hello@mountainmediadigital.com">Contact</a>
+      <a href="/">Mountain Media Digital</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
