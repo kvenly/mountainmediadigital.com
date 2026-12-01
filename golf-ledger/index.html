@@ -109,7 +109,7 @@
       </div>
     </div>
 
-    <figure class="demo" id="demo" data-step="0" data-sound="off" aria-labelledby="demo-cap">
+    <figure class="demo" id="demo" data-step="0" data-sound="off" aria-label="Golf Ledger demo">
       <div class="device" data-act="screen">
         <div class="screen" aria-hidden="true">
           <div class="sb"><span>9:41</span><i class="island"></i><svg viewBox="0 0 40 12" width="40" height="12"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="21" y="1" width="17" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="23" y="3" width="12" height="6" rx="1.5"/></svg></div>
@@ -170,7 +170,8 @@
           </ol>
           <button type="button" class="nav-arrow" data-act="next" aria-label="Next step"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         </div>
-        <p class="caption" id="demo-cap"><span data-k="cap">Press play to hear a hole.</span></p>
+        <!-- Step-0 caption says "watch" while data-sound="off"; change it to "hear" when sound ships (demo.js sets it from SOUND_READY too). -->
+        <p class="caption" id="demo-cap"><span data-k="cap">Press play to watch a hole.</span></p>
         <p class="sr-only" aria-live="polite" data-k="live"></p>
       </div>
       <p class="demo-nojs small">Example: say how the hole went, check the card, save it.</p>

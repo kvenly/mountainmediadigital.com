@@ -5,7 +5,8 @@
    and the Sound toggle is hidden. To turn sound on (VOICE-SCRIPT §6):
      1. Add golf-ledger/audio/hole-07.mp3 and hole-07.vtt (Keven's processed take).
      2. Update CLIP.words / stopAt / end below from that take's timings.
-     3. In golf-ledger/index.html, change data-sound="off" to data-sound="on" on <figure id="demo">.
+     3. In golf-ledger/index.html, change data-sound="off" to data-sound="on" on <figure id="demo">,
+        and change the static #demo-cap text from "Press play to watch a hole." to "Press play to hear a hole."
    That's all: with data-sound="on" the toggle appears (default "Sound on") and step 1 plays the clip. */
 (() => {
   const demo = document.getElementById('demo');
@@ -20,7 +21,7 @@
   // When Keven's take is processed, replace words/stopAt/end with its timings (VOICE-SCRIPT §6).
   const CLIP = { src: '/golf-ledger/audio/hole-07.mp3', stopAt: 5.6, end: 5.9,
     words: [['Par',.25],['four.',.52],['Driver',1.32],['down',1.77],['the',2.07],['middle,',2.29],['seven',3.16],['iron',3.68],['on,',4.10],['two',4.76],['putts.',4.99]] };
-  const CAPTION = ['Press play to hear a hole.', 'Say how the hole went.', 'It fills in the card.', 'Change anything with a tap.', 'Save it. The round adds up.'];
+  const CAPTION = [SOUND_READY ? 'Press play to hear a hole.' : 'Press play to watch a hole.', 'Say how the hole went.', 'It fills in the card.', 'Change anything with a tap.', 'Save it. The round adds up.'];
   const LIVE = ['', 'You say: Par four. Driver down the middle, seven iron on, two putts.',
     'Golf Ledger fills in hole 7: score 4, 2 putts, fairway hit, green hit.',
     'You change the score to 5, a bogey.', 'Saved. Hole 7 goes on the scorecard as a 5. Through 7 holes, 3 over par.'];
@@ -75,7 +76,6 @@
     $('gr').querySelector('[data-v]').classList.toggle('sel', S.gr);
     $('heard').innerHTML = S.heard ? heardText : '&nbsp;';
     const c7 = $('c7'); c7.textContent = S.c7 || '–'; c7.classList.toggle('none', !S.c7);
-    demo.querySelectorAll('.strip [data-h="8"]').forEach(td => td.classList.toggle('none', true));
     $('thru').textContent = S.thru;
     $('hole').textContent = S.hole; $('par').textContent = S.par;
     demo.querySelectorAll('.strip td[data-h]').forEach(td => td.classList.toggle('cur', +td.dataset.h === S.cur));
@@ -104,7 +104,7 @@
     const A = cs.getPropertyValue('--accent').trim(), I = cs.getPropertyValue('--ink').trim();
     el.getAnimations().forEach(a => a.cancel());
     if (reduce.matches) {
-      el.style.color = A; setTimeout(() => { el.style.color = ''; }, 600); return;
+      el.style.color = A; timers.push(setTimeout(() => { el.style.color = ''; }, 600)); return;
     }
     el.animate([{ color: A }, { color: A, offset: 0.25, easing: 'ease-out' }, { color: I }], { duration: 600 });
   }
@@ -119,17 +119,24 @@
 
   // ---- Controller --------------------------------------------------------
   let doneStep = false;
-  function clear() { timers.forEach(clearTimeout); timers = []; if (audio) { audio.pause(); } }
+  function clear() { timers.forEach(clearTimeout); timers = []; if (audio) { audio.pause(); }
+    // A cleared reduced-motion flash timer must not leave the digit orange; also stop a running flash.
+    const sc = $('score'); sc.style.color = ''; sc.getAnimations().forEach(a => a.cancel()); }
   function stateBefore(n) { const s = base(); for (let i = 1; i < n; i++) STEPS[i].ev.forEach(([, f]) => f && f(s)); return s; }
 
   function goto(n, opts = {}) {
     clear();
     step = Math.max(0, Math.min(4, n)); doneStep = false;
     auto = !!opts.auto; playing = auto;
+    const f = document.activeElement;
     demo.classList.add('instant'); S = stateBefore(step); render();
+    // Keep keyboard focus when ‹ or › disables itself at the ends.
+    if (f && f.disabled) demo.querySelector('[data-go="' + step + '"]').focus();
     void demo.offsetWidth; if (!reduce.matches) demo.classList.remove('instant');
+    const live = $('live'); live.textContent = '';
     if (step === 0) return;
-    $('live').textContent = LIVE[step];
+    // Set on the next frame so a replayed step is announced again.
+    requestAnimationFrame(() => { live.textContent = LIVE[step]; });
     if (opts.final) { S = stateBefore(step + 1); doneStep = true; playing = false; demo.classList.add('instant'); render(); return; }
     const st = STEPS[step];
     const run = () => {

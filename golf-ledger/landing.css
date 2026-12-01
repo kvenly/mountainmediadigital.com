@@ -74,7 +74,7 @@
 .rl.big { font-size: 1.25em; }
 .cap { font-size: .9375em; color: var(--graphite); }
 .stp { display: flex; align-items: center; gap: .75em; }
-.pm { width: 3.75em; height: 3.75em; border-radius: .75em; box-shadow: inset 0 0 0 1px var(--rule); display: grid; place-items: center; font-size: 1.25em; font-size: 1em; }
+.pm { width: 3.75em; height: 3.75em; border-radius: .75em; box-shadow: inset 0 0 0 1px var(--rule); display: grid; place-items: center; font-size: 1em; }
 .r-putts .pm { width: 3.2em; height: 3.2em; }
 .dg { min-width: 1.5em; text-align: center; font-size: 2.125em; font-weight: 600; line-height: 1; }
 .dg.big { font-size: 4em; min-width: 1.2em; }
@@ -143,3 +143,5 @@
   .steps ol { grid-template-columns: repeat(4, auto); }
   .steps li button .n { display: none; }
 }
+/* Keep Play above the fold on short laptop screens (1440x790, 1280x720). Design QA PR #5. */
+@media (min-width: 861px) { .hero { padding-block: var(--s6) var(--s9); } .device { --dw: clamp(250px, calc((100svh - 300px) / 2.174), 300px); } .demo { gap: var(--s4); } }
