@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Golf Ledger: speak each hole, get a clean scorecard</title>
-<meta name="description" content="Golf Ledger for iPhone turns a quick spoken note after each hole into a structured round: score, putts, fairways, greens and a scorecard. On the device. No account. Two rounds free, then $4.99 once.">
+<title>Golf Ledger: keep score by talking</title>
+<meta name="description" content="Say each hole after you play it. Golf Ledger writes the scorecard on your iPhone. No account. Audio is never saved. Two rounds free, then $4.99 once.">
 <link rel="canonical" href="https://mountainmediadigital.com/golf-ledger/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F4F2ED" media="(prefers-color-scheme: light)">
@@ -12,16 +12,16 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Golf Ledger">
-<meta property="og:title" content="Golf Ledger: speak each hole, get a clean scorecard">
-<meta property="og:description" content="Say your score and the shots you hit. Golf Ledger keeps the round on your iPhone. No account. Two rounds free, then $4.99 once.">
+<meta property="og:title" content="Golf Ledger: keep score by talking">
+<meta property="og:description" content="Say the hole. Golf Ledger writes the card on your iPhone. No account. Audio is never saved. Two rounds free, then $4.99 once.">
 <meta property="og:url" content="https://mountainmediadigital.com/golf-ledger/">
 <meta property="og:image" content="https://mountainmediadigital.com/golf-ledger/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Golf Ledger app icon beside a scorecard row: Hole 7, par 4, score 5, 2 putts.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Golf Ledger: speak each hole, get a clean scorecard">
-<meta name="twitter:description" content="Say your score and the shots you hit. Golf Ledger keeps the round on your iPhone.">
+<meta name="twitter:title" content="Golf Ledger: keep score by talking">
+<meta name="twitter:description" content="Say the hole. Golf Ledger writes the card on your iPhone.">
 <meta name="twitter:image" content="https://mountainmediadigital.com/golf-ledger/og.png">
 <meta name="twitter:image:alt" content="Golf Ledger app icon beside a scorecard row: Hole 7, par 4, score 5, 2 putts.">
 
@@ -29,16 +29,23 @@
 <link rel="icon" href="/golf-ledger/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/golf-ledger/apple-touch-icon.png">
 <link rel="stylesheet" href="/golf-ledger/gl.css">
+<!-- Landing-only styles (hero demo, photos). Not loaded by Privacy, Terms or Support. -->
+<link rel="stylesheet" href="/golf-ledger/landing.css">
+<noscript><style>.demo-controls{display:none}.demo-nojs{display:block}</style></noscript>
 
 <!--
   PLACEHOLDERS (search this file for "TODO"):
-  1. App Store. Two buttons (hero and #app-store) and the JSON-LD "downloadUrl".
+  1. App Store. Two buttons (hero and #app-store), and add a "downloadUrl" to the JSON-LD below.
      When the listing exists, use Apple's campaign link format, the same as the G site:
        https://apps.apple.com/app/apple-store/id<APP_ID>?pt=128826739&ct=website&mt=8
-     Then swap the "Coming soon" buttons for Apple's official "Download on the App Store" badge.
-  2. Screenshots. Every phone image is a Figma design frame (img/*.webp), labelled as such.
-     Swap each <picture> for real 6.9" device screenshots at the same 402x874 ratio; keep the -light/-dark pairs.
+     Then swap the "Coming soon" buttons for Apple's official "Download on the App Store" badge,
+     and change section 04's heading to "Get Golf Ledger." The page always says "Golf Ledger".
+  2. Demo sound. Off until Keven's recording ships. See the note at the top of /golf-ledger/demo.js
+     (add audio/hole-07.mp3 + .vtt, update CLIP timings, set data-sound="on" on #demo).
+  3. Photo 02's phone screen is a design frame; swap in a TestFlight capture when one exists.
+  The FAQ lives on /golf-ledger/support/ (with its FAQPage JSON-LD).
 -->
+<!-- TODO: App Store. Add "downloadUrl": "https://apps.apple.com/app/apple-store/id<APP_ID>?pt=128826739&ct=website&mt=8" to the MobileApplication JSON-LD. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,7 +57,7 @@
       "applicationCategory": "SportsApplication",
       "url": "https://mountainmediadigital.com/golf-ledger/",
       "image": "https://mountainmediadigital.com/golf-ledger/apple-touch-icon.png",
-      "description": "Speak a quick note after each hole. Golf Ledger turns it into a structured round and scorecard on your iPhone.",
+      "description": "Say each hole after you play it. Golf Ledger writes the scorecard on your iPhone.",
       "offers": {
         "@type": "Offer",
         "price": "4.99",
@@ -63,119 +70,10 @@
         "url": "https://mountainmediadigital.com/",
         "email": "hello@mountainmediadigital.com"
       }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "Do I need an account?", "acceptedAnswer": { "@type": "Answer", "text": "No. There is no account and no sign-in." } },
-        { "@type": "Question", "name": "What happens to my voice?", "acceptedAnswer": { "@type": "Answer", "text": "Speech is turned into text on the iPhone while you record. The audio is never saved. Only the text note is kept with the hole." } },
-        { "@type": "Question", "name": "Which iPhones does it work on?", "acceptedAnswer": { "@type": "Answer", "text": "Any iPhone that runs iOS 26. Voice notes work on all of them. On iPhones without Apple Intelligence, short phrases like \"Driver, fairway, 4\" read best." } },
-        { "@type": "Question", "name": "What does it cost?", "acceptedAnswer": { "@type": "Answer", "text": "Your first two rounds are free. After that, a one-time $4.99 in-app purchase lets you keep starting new rounds. No subscription. Family Sharing is on. Saved rounds stay readable with or without the unlock." } },
-        { "@type": "Question", "name": "What language does it understand?", "acceptedAnswer": { "@type": "Answer", "text": "US English." } },
-        { "@type": "Question", "name": "Is it on the App Store?", "acceptedAnswer": { "@type": "Answer", "text": "Not yet. Golf Ledger is coming soon to the App Store." } }
-      ]
     }
   ]
 }
 </script>
-<style>
-  /* Hero */
-  .hero { padding-block: var(--s9) var(--s9); border-bottom: 1px solid var(--rule); }
-  .hero h1 { font-size: clamp(40px, 4.6vw, 60px); }
-  .hero .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s5); row-gap: var(--s8); align-items: center; }
-  .hero-copy { grid-column: 1 / span 7; display: grid; gap: var(--s5); justify-items: start; }
-  .hero-copy .lead { max-width: 30em; }
-  .hero-card { grid-column: 8 / -1; padding-left: var(--s6); }
-  .act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); margin-top: var(--s2); }
-  .hero h1 span { display: block; }
-  .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; margin-top: var(--s4); border-top: 1px solid var(--rule); }
-  .facts > div { display: flex; flex-direction: column-reverse; gap: 2px; padding: var(--s3) var(--s6) 0 0; }
-  .facts > div + div { padding-left: var(--s5); border-left: 1px solid var(--rule); }
-  .facts dt { font-size: 13px; line-height: 18px; color: var(--graphite); }
-  .facts dd { font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.01em; }
-  @media (max-width: 960px) {
-    .hero-copy { grid-column: 1 / -1; }
-    .hero-card { grid-column: 1 / -1; max-width: 560px; width: 100%; padding-left: 0; }
-  }
-  @media (max-width: 640px) {
-    .hero { padding-block: var(--s7) var(--s8); }
-    .hero .wrap { row-gap: var(--s7); }
-    .icon { width: 80px; height: 80px; }
-    .act .btn { width: 100%; }
-    .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
-    .facts > div { padding-right: var(--s3); }
-    .facts > div + div { padding-left: var(--s3); }
-    .facts dd { font-size: 24px; line-height: 30px; }
-  }
-
-  /* Heard → kept: the scorecard row as the hero visual */
-  .kept { border: 1px solid var(--rule); border-radius: 16px; padding: var(--s5); display: grid; gap: var(--s5); }
-  .heard { display: grid; gap: var(--s2); }
-  .heard .label { display: flex; align-items: center; gap: var(--s2); }
-  .rec { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); flex: none; }
-  .heard blockquote { margin: 0; font-size: 20px; line-height: 28px; letter-spacing: -0.01em; }
-  .card-table { width: 100%; border-collapse: collapse; text-align: center; }
-  .card-table caption { text-align: left; padding-bottom: var(--s2); }
-  .card-table th { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--graphite); padding: 0 0 var(--s2); border-bottom: 1px solid var(--ink); }
-  .card-table td { font-size: 20px; line-height: 20px; font-weight: 600; padding: 14px 0; border-bottom: 1px solid var(--rule); }
-  .card-table td.sm { font-size: 15px; font-weight: 600; }
-  .card-table th:first-child, .card-table td:first-child { text-align: left; }
-  .card-table .big { font-size: 34px; line-height: 34px; }
-  .tally { font-size: 15px; color: var(--graphite); }
-  @media (max-width: 400px) {
-    .kept { padding: var(--s4); }
-    .card-table td { font-size: 17px; }
-    .card-table td.sm { font-size: 13px; }
-    .card-table th { font-size: 11px; letter-spacing: 0.02em; }
-  }
-
-  /* Steps with phone frames */
-  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); column-gap: var(--s5); row-gap: 0; }
-  .step { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: var(--s4); align-content: start; }
-  .step .n { font-size: 15px; font-weight: 600; color: var(--graphite); border-top: 1px solid var(--ink); padding-top: var(--s3); }
-  .step p { color: var(--graphite); max-width: 32em; }
-  .step .phone { margin-top: var(--s4); }
-  @media (max-width: 860px) {
-    .steps { grid-template-columns: 1fr; grid-template-rows: none; row-gap: var(--s8); }
-    .step { grid-row: auto; grid-template-rows: none; }
-  }
-
-  .phone { width: 100%; max-width: 320px; }
-  .phone picture, .phone img { display: block; width: 100%; height: auto; aspect-ratio: 402 / 874; border-radius: 12.5% / 5.75%; }
-  .phone img { box-shadow: 0 0 0 1px var(--rule); background: var(--paper); }
-  .phone figcaption { margin-top: var(--s3); font-size: 13px; line-height: 18px; color: var(--graphite); }
-  @media (max-width: 860px) { .phone { max-width: min(320px, 82vw); } }
-
-  /* Two-column feature sections */
-  .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s5); row-gap: var(--s7); align-items: start; }
-  .split > .main { grid-column: 4 / span 5; display: grid; gap: var(--s6); }
-  .split > .side { grid-column: 9 / -1; justify-self: end; width: 100%; display: flex; justify-content: flex-end; }
-  .split > .wide { grid-column: 4 / -1; }
-  @media (max-width: 1060px) {
-    .split > .main { grid-column: 4 / span 5; }
-    .split > .side { grid-column: 9 / -1; }
-  }
-  @media (max-width: 860px) {
-    .split > .main, .split > .side, .split > .wide { grid-column: 1 / -1; justify-self: start; justify-content: flex-start; }
-  }
-  .textlink { font-size: 17px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 0.25em; display: inline-flex; min-height: 44px; align-items: center; }
-  .textlink:hover { text-decoration-color: currentColor; }
-  .links { display: flex; flex-wrap: wrap; gap: 0 var(--s5); }
-
-  /* FAQ */
-  .faq { border-top: 1px solid var(--ink); }
-  .faq details { border-bottom: 1px solid var(--rule); }
-  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--s4); padding: 18px 0; font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: ""; flex: none; width: 12px; height: 12px; background: linear-gradient(currentColor, currentColor) center / 12px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 12px no-repeat; color: var(--graphite); }
-  .faq details[open] summary::after { background: linear-gradient(currentColor, currentColor) center / 12px 1.5px no-repeat; }
-  .faq summary:focus-visible { outline-offset: -2px; }
-  .faq p { padding: 0 0 var(--s5); color: var(--graphite); max-width: 36em; }
-
-  /* Closing */
-  .get { display: grid; gap: var(--s5); justify-items: start; }
-  .get h2 { font-size: clamp(34px, 5vw, 56px); }
-</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -187,195 +85,160 @@
       <span>Golf Ledger</span>
     </a>
     <nav class="nav" aria-label="Golf Ledger">
-      <a href="#how">How it works</a>
-      <a href="#privacy">Privacy</a>
-      <a href="#price">Price</a>
-      <a href="#faq">FAQ</a>
+      <a href="/golf-ledger/" aria-current="page">The app</a>
+      <a href="/golf-ledger/privacy/">Privacy</a>
+      <a href="/golf-ledger/terms/">Terms</a>
+      <a href="/golf-ledger/support/">Support</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="wrap">
-      <div class="hero-copy">
-        <svg class="icon mark" viewBox="0 0 1024 1024" role="img" aria-label="Golf Ledger app icon"><rect class="p" width="1024" height="1024"/><rect class="s" x="288" y="288" width="448" height="448" fill="none" stroke-width="32"/><path class="i" d="M402.46 578.6V542.91L518.41 380H546.77V425.22H530.9L448.09 541.72V542.08H609.54V578.6ZM531.17 636V380H574.2V636Z"/><circle class="d" cx="672" cy="352" r="28"/></svg>
-        <p class="label">Golf Ledger for iPhone</p>
-        <h1 id="hero-h"><span>Speak each hole.</span> <span>Get a clean scorecard.</span></h1>
-        <p class="lead">Say your score, your putts and the shots you hit. Golf Ledger turns that note into a structured round on your iPhone. No account, no server.</p>
-        <div class="act">
-          <!-- TODO: App Store. Replace href with https://apps.apple.com/app/apple-store/id<APP_ID>?pt=128826739&ct=website&mt=8
-               and swap the label for Apple's official "Download on the App Store" badge. Do not guess the id. -->
-          <a class="btn" href="#app-store" data-app-store="placeholder">Coming soon to the App Store</a>
-          <a class="textlink" href="#how">How it works</a>
-        </div>
-        <dl class="facts" aria-label="At a glance">
-          <div><dt>Free rounds</dt><dd>2</dd></div>
-          <div><dt>One-time</dt><dd>$4.99</dd></div>
-          <div><dt>Subscription</dt><dd>None</dd></div>
-        </dl>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="label">Golf Ledger for iPhone</p>
+      <h1 id="h1">Keep score<br> by talking.</h1>
+      <p class="lead">Say the hole. Golf Ledger writes the card.</p>
+      <div class="cta">
+        <!-- TODO: App Store. Replace href with https://apps.apple.com/app/apple-store/id<APP_ID>?pt=128826739&ct=website&mt=8
+             and swap this button for Apple's official "Download on the App Store" badge. -->
+        <a class="btn" href="#app-store" data-app-store="placeholder">Coming soon to the App Store</a>
+        <p class="small">No account. Audio is never saved.</p>
       </div>
+    </div>
 
-      <div class="hero-card">
-        <figure class="kept" aria-labelledby="kept-cap">
-          <div class="heard">
-            <p class="label"><span class="rec" aria-hidden="true"></span>Heard</p>
-            <blockquote><p>&ldquo;Driver 250 down the middle, seven iron to the back edge, chipped to six feet, two putts.&rdquo;</p></blockquote>
+    <figure class="demo" id="demo" data-step="0" data-sound="off" aria-label="Golf Ledger demo">
+      <div class="device" data-act="screen">
+        <div class="screen" aria-hidden="true">
+          <div class="sb"><span>9:41</span><i class="island"></i><svg viewBox="0 0 40 12" width="40" height="12"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="21" y="1" width="17" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="23" y="3" width="12" height="6" rx="1.5"/></svg></div>
+          <div class="nv"><svg viewBox="0 0 12 20" class="chev"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><b>Example Golf Club</b><span class="dim">Scorecard</span><svg viewBox="0 0 24 24" class="more"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="7.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="16.5" cy="12" r="1.3"/></svg></div>
+          <div class="holehead">
+            <div><p class="fl">Hole</p><p class="hn" data-k="hole">7</p></div>
+            <div class="par"><p class="fl">Par</p><p class="pv" data-k="par">4</p><p class="thru" data-k="thru">Thru 6&nbsp;&nbsp;+2</p></div>
           </div>
-          <table class="card-table">
-            <caption class="label" id="kept-cap">Kept</caption>
-            <thead><tr><th scope="col">Hole</th><th scope="col">Par</th><th scope="col">Score</th><th scope="col">Putts</th><th scope="col">FW</th><th scope="col">GIR</th></tr></thead>
-            <tbody><tr><td>7</td><td>4</td><td class="big">5</td><td>2</td><td class="sm">Hit</td><td class="sm">Missed</td></tr></tbody>
+          <table class="strip">
+            <tr class="hs"><td>3</td><td>4</td><td>5</td><td>6</td><td data-h="7">7</td><td data-h="8">8</td><td>9</td><td>10</td><td>11</td></tr>
+            <tr class="sc"><td>3</td><td>5</td><td>4</td><td>5</td><td data-k="c7" data-h="7">–</td><td data-h="8" class="none">–</td><td class="none">–</td><td class="none">–</td><td class="none">–</td></tr>
           </table>
-          <p class="tally">Shots 3 &middot; Putts 2 &middot; Penalties 0 &middot; Total 5</p>
-        </figure>
-      </div>
-    </div>
-  </section>
+          <div class="live">
+            <p class="tx" data-k="tx"></p>
+            <div class="last" data-k="last"><p class="fl">Last entry · Hole 7</p><p>5 strokes, 2 putts, fairway hit, green hit</p></div>
+          </div>
+          <div class="recwrap">
+            <p class="status"><svg class="wave" viewBox="0 0 16 16" width="16" height="16"><path d="M2 7v2M5 5v6M8 3v10M11 5v6M14 7v2" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg><span data-k="status">Tap to record</span></p>
+            <span class="rec"><svg class="mic" viewBox="0 0 24 24" width="24" height="24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3" fill="none" stroke-width="1.6" stroke-linecap="round"/></svg><span class="stop"></span></span>
+          </div>
 
-  <section class="sec" id="how" aria-labelledby="how-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="label"><span class="n">01</span>How it works</p>
-        <div class="copy">
-          <h2 id="how-h">Speak, review, keep.</h2>
-          <p class="lead">One short note after each hole. The app does the counting.</p>
+          <div class="sheet">
+            <div class="sh-top"><span>Discard</span></div>
+            <p class="sh-title">Hole 7 · Par 4</p>
+            <div class="row r-score"><div><p class="rl big">Score</p><p class="cap" data-k="scap">&nbsp;</p></div><div class="stp"><span class="pm">−</span><span class="dg big" data-k="score">–</span><span class="pm" data-k="plus">+</span></div></div>
+            <div class="row r-putts"><p class="rl">Putts</p><div class="stp"><span class="pm">−</span><span class="dg" data-k="putts">–</span><span class="pm">+</span></div></div>
+            <div class="row col"><p class="rl">Fairway</p><div class="seg three" data-k="fw"><span>Left</span><span data-v="hit">Hit</span><span>Right</span></div></div>
+            <div class="row col"><p class="rl">Green</p><div class="seg" data-k="gr"><span data-v="hit">Hit</span><span>Missed</span></div></div>
+            <div class="row r-pen"><p class="rl n">Penalties</p><p class="pen"><b>0</b> Edit</p></div>
+            <div class="heard"><p class="fl">What I heard</p><p class="ht" data-k="heard">&nbsp;</p></div>
+            <span class="save" data-k="save">Save hole 7</span>
+          </div>
+          <span class="tap" data-k="tap"></span>
         </div>
       </div>
-      <ol class="steps">
-        <li class="step">
-          <p class="n">1 &nbsp;Speak</p>
-          <h3>Say how the hole went.</h3>
-          <p>Tap record and talk the way you would to a playing partner: the score, the putts, the clubs. Your words are turned into text on the iPhone, and the audio is never saved.</p>
-          <figure class="phone">
-            <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="/golf-ledger/img/capture-dark.webp 402w, /golf-ledger/img/capture-dark@2x.webp 804w" sizes="(max-width: 860px) 82vw, 320px">
-              <img src="/golf-ledger/img/capture-light.webp" srcset="/golf-ledger/img/capture-light.webp 402w, /golf-ledger/img/capture-light@2x.webp 804w" sizes="(max-width: 860px) 82vw, 320px" width="402" height="874" loading="lazy" decoding="async" alt="Golf Ledger capture screen for hole 7, par 4. The round is +2 through 6. A round record button sits at the bottom with the hint Hold to talk, or tap to lock.">
-            </picture>
-            <figcaption>Capture. Design frame of the in-app screen.</figcaption>
-          </figure>
-        </li>
-        <li class="step">
-          <p class="n">2 &nbsp;Review</p>
-          <h3>Check the hole before it&rsquo;s saved.</h3>
-          <p>Score, putts, penalties, fairway and green are filled in from what you said. If the shots don&rsquo;t add up to the score, it says so and offers a one-tap fix. Change anything, then save.</p>
-          <figure class="phone">
-            <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="/golf-ledger/img/review-dark.webp 402w, /golf-ledger/img/review-dark@2x.webp 804w" sizes="(max-width: 860px) 82vw, 320px">
-              <img src="/golf-ledger/img/review-light.webp" srcset="/golf-ledger/img/review-light.webp 402w, /golf-ledger/img/review-light@2x.webp 804w" sizes="(max-width: 860px) 82vw, 320px" width="402" height="874" loading="lazy" decoding="async" alt="Golf Ledger review card for hole 7: score 5, 2 putts, fairway and green choices, and the transcript it heard, with a Save hole 7 button.">
-            </picture>
-            <figcaption>Review card. Design frame of the in-app screen.</figcaption>
-          </figure>
-        </li>
-        <li class="step">
-          <p class="n">3 &nbsp;Keep</p>
-          <h3>The round adds itself up.</h3>
-          <p>Every hole goes on the scorecard. The round summary shows your total, putts, fairways, greens, and your best and toughest holes. Share a clean image of the card when you want to.</p>
-          <figure class="phone">
-            <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="/golf-ledger/img/summary-dark.webp 402w, /golf-ledger/img/summary-dark@2x.webp 804w" sizes="(max-width: 860px) 82vw, 320px">
-              <img src="/golf-ledger/img/summary-light.webp" srcset="/golf-ledger/img/summary-light.webp 402w, /golf-ledger/img/summary-light@2x.webp 804w" sizes="(max-width: 860px) 82vw, 320px" width="402" height="874" loading="lazy" decoding="async" alt="Golf Ledger round summary: total 81, +9 to par, 32 putts, 1 penalty, 9 of 14 fairways, 5 of 18 greens, with Scorecard and Share buttons.">
-            </picture>
-            <figcaption>Round summary. Design frame of the in-app screen.</figcaption>
-          </figure>
-        </li>
-      </ol>
-    </div>
-  </section>
 
-  <section class="sec" id="privacy" aria-labelledby="privacy-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="label"><span class="n">02</span>Privacy</p>
-        <div class="copy">
-          <h2 id="privacy-h">Your round stays on your iPhone.</h2>
-          <p class="lead">Golf Ledger has nothing to sign in to and nowhere to send your data. It listens only while you record a note.</p>
+      <div class="demo-controls">
+        <div class="dc-row">
+          <button class="btn play" type="button" data-act="play" aria-describedby="demo-cap">
+            <svg class="i-play" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
+            <svg class="i-pause" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11"/><rect x="9.5" y="2.5" width="3" height="11"/></svg>
+            <svg class="i-replay" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 1.5v4h4z"/></svg>
+            <span data-k="playlabel">Play a hole</span>
+          </button>
+          <!-- Hidden until the voice clip ships: set data-sound="on" on #demo above (demo.js un-hides this). -->
+          <button class="sound" type="button" data-act="sound" aria-pressed="true" hidden>
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z"/><path class="on" d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.6a6 6 0 0 1 0 8.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path class="off" d="M11 6l4 4M15 6l-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            <span data-k="soundlabel">Sound on</span>
+          </button>
         </div>
-      </div>
-      <div class="split">
-        <div class="wide">
-          <dl class="ledger">
-            <div><dt>Account</dt><dd>None</dd></div>
-            <div><dt>Servers</dt><dd>None</dd></div>
-            <div><dt>Analytics</dt><dd>None</dd></div>
-            <div><dt>Speech recognition</dt><dd>On the iPhone</dd></div>
-            <div><dt>Audio</dt><dd>Never saved<span>Only the text note is kept with the hole.</span></dd></div>
-            <div><dt>Rounds and notes</dt><dd>Stored on the iPhone</dd></div>
-            <div><dt>App Store privacy label</dt><dd>Data Not Collected</dd></div>
-          </dl>
-          <p class="links" style="margin-top: var(--s5)"><a class="textlink" href="/golf-ledger/privacy/">Privacy Policy</a><a class="textlink" href="/golf-ledger/terms/">Terms of Use</a></p>
+        <div class="steps" role="group" aria-label="Demo steps">
+          <button type="button" class="nav-arrow" data-act="prev" aria-label="Previous step"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+          <ol>
+            <li><button type="button" data-go="1"><span class="n">1</span>Say</button></li>
+            <li><button type="button" data-go="2"><span class="n">2</span>Read</button></li>
+            <li><button type="button" data-go="3"><span class="n">3</span>Fix</button></li>
+            <li><button type="button" data-go="4"><span class="n">4</span>Add up</button></li>
+          </ol>
+          <button type="button" class="nav-arrow" data-act="next" aria-label="Next step"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         </div>
+        <!-- Step-0 caption says "watch" while data-sound="off"; change it to "hear" when sound ships (demo.js sets it from SOUND_READY too). -->
+        <p class="caption" id="demo-cap"><span data-k="cap">Press play to watch a hole.</span></p>
+        <p class="sr-only" aria-live="polite" data-k="live"></p>
       </div>
-    </div>
-  </section>
+      <p class="demo-nojs small">Example: say how the hole went, check the card, save it.</p>
+    </figure>
+  </div>
+</section>
 
-  <section class="sec" id="price" aria-labelledby="price-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="label"><span class="n">03</span>Price</p>
-        <div class="copy">
-          <h2 id="price-h">$4.99, once.</h2>
-          <p class="lead">Play two rounds free. If you want to keep going, one purchase lets you keep starting new rounds. There is no subscription.</p>
-        </div>
-      </div>
-      <div class="split">
-        <div class="main">
-          <dl class="ledger">
-            <div><dt>First 2 rounds</dt><dd>Free</dd></div>
-            <div><dt>After that</dt><dd>$4.99 one-time<span>An in-app purchase through Apple.</span></dd></div>
-            <div><dt>Subscription</dt><dd>None</dd></div>
-            <div><dt>Family Sharing</dt><dd>On</dd></div>
-            <div><dt>Saved rounds</dt><dd>Always readable<span>With or without the unlock.</span></dd></div>
-          </dl>
-        </div>
-        <div class="side">
-          <figure class="phone">
-            <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="/golf-ledger/img/paywall-dark.webp 402w, /golf-ledger/img/paywall-dark@2x.webp 804w" sizes="(max-width: 860px) 82vw, 320px">
-              <img src="/golf-ledger/img/paywall-light.webp" srcset="/golf-ledger/img/paywall-light.webp 402w, /golf-ledger/img/paywall-light@2x.webp 804w" sizes="(max-width: 860px) 82vw, 320px" width="402" height="874" loading="lazy" decoding="async" alt="Golf Ledger unlock screen: You've played your 2 free rounds. $4.99, one-time purchase, not a subscription. Buttons for Unlock for $4.99, Not now and Restore Purchases.">
-            </picture>
-            <figcaption>The unlock screen. Design frame of the in-app screen.</figcaption>
-          </figure>
-        </div>
-      </div>
+<section class="sec" aria-labelledby="s1">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label"><span class="n">01</span>On the course</p>
+      <div class="copy"><h2 id="s1">Eyes on the round.</h2><p class="lead">Talk after each hole. Pocket the phone.</p></div>
     </div>
-  </section>
+    <picture class="photo wide">
+      <source media="(max-width: 640px)" srcset="/golf-ledger/img/walk-m-780.webp">
+      <img src="/golf-ledger/img/walk-1200.webp" srcset="/golf-ledger/img/walk-1200.webp 1200w, /golf-ledger/img/walk-2400.webp 2400w" sizes="(max-width: 1248px) 100vw, 1200px" width="1200" height="600" alt="A golfer walks up the fairway toward the green, phone in his back pocket." loading="lazy">
+    </picture>
+  </div>
+</section>
 
-  <section class="sec" id="faq" aria-labelledby="faq-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="label"><span class="n">04</span>Questions</p>
-        <div class="copy"><h2 id="faq-h">Short answers.</h2></div>
-      </div>
-      <div class="split">
-        <!-- Keep this FAQ wording in sync with /golf-ledger/support/ (and the FAQPage JSON-LD above). -->
-        <div class="wide faq">
-          <details><summary>Do I need an account?</summary><p>No. There is no account and no sign-in.</p></details>
-          <details><summary>What happens to my voice?</summary><p>Speech is turned into text on the iPhone while you record. The audio is never saved. Only the text note is kept with the hole.</p></details>
-          <details><summary>Which iPhones does it work on?</summary><p>Any iPhone that runs iOS 26. Voice notes work on all of them. On iPhones without Apple Intelligence, short phrases like &ldquo;Driver, fairway, 4&rdquo; read best.</p></details>
-          <details><summary>What does it cost?</summary><p>Your first two rounds are free. After that, a one-time $4.99 in-app purchase lets you keep starting new rounds. No subscription. Family Sharing is on. Saved rounds stay readable with or without the unlock.</p></details>
-          <details><summary>What language does it understand?</summary><p>US English.</p></details>
-          <details><summary>Is it on the App Store?</summary><p>Not yet. Golf Ledger is coming soon to the App Store.</p></details>
-        </div>
-      </div>
+<section class="sec" aria-labelledby="s2">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label"><span class="n">02</span>The round</p>
+      <div class="copy"><h2 id="s2">Your round, added up.</h2><p class="lead">Putts, fairways and greens, every hole.</p></div>
     </div>
-  </section>
+    <figure class="photo split">
+      <img src="/golf-ledger/img/hand-summary-816.webp" srcset="/golf-ledger/img/hand-summary-816.webp 816w, /golf-ledger/img/hand-summary-1632.webp 1632w" sizes="(max-width: 860px) 100vw, 792px" width="816" height="612" alt="A hand holds an iPhone on the course showing the round summary: total 81, 9 over par, 32 putts, 9 of 14 fairways, 5 of 18 greens." loading="lazy">
+      <figcaption class="small">Round summary. Design frame of the in-app screen.</figcaption>
+    </figure>
+  </div>
+</section>
 
-  <section class="sec" id="app-store" aria-labelledby="get-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="label"><span class="n">05</span>App Store</p>
-        <div class="copy get">
-          <!-- TODO: App Store. When live, change this heading to "Get Golf Ledger." -->
-          <h2 id="get-h">Coming soon.</h2>
-          <p class="lead">Golf Ledger is coming to the App Store for iPhone with iOS 26. Two rounds free, then $4.99 once.</p>
+<section class="sec" aria-labelledby="s3">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label"><span class="n">03</span>Privacy</p>
+      <div class="copy"><h2 id="s3">Your round stays yours.</h2><p class="lead">Speech turns into text on your iPhone.</p></div>
+    </div>
+    <div class="sec-body">
+      <dl class="ledger">
+        <div><dt>Your rounds</dt><dd>On your iPhone</dd></div>
+        <div><dt>Account</dt><dd>None</dd></div>
+        <div><dt>Audio</dt><dd>Never saved</dd></div>
+      </dl>
+      <p class="small more"><a href="/golf-ledger/privacy/">Privacy Policy</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="app-store" aria-labelledby="s4">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label"><span class="n">04</span>App Store</p>
+      <div class="copy">
+        <!-- TODO: App Store. When live, change this heading to "Get Golf Ledger." -->
+        <h2 id="s4">Coming soon.</h2>
+        <p class="lead">Two rounds free, then $4.99 once. Family Sharing included.</p>
+        <div class="cta">
           <!-- TODO: App Store. Same swap as the hero button: campaign link with the real id + Apple's official badge. -->
           <a class="btn" href="#app-store" data-app-store="placeholder">Coming soon to the App Store</a>
+          <p class="small">iPhone with iOS 26. Questions? <a href="/golf-ledger/support/">Support</a></p>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
 </main>
 
@@ -391,5 +254,6 @@
     </nav>
   </div>
 </footer>
+<script src="/golf-ledger/demo.js" defer></script>
 </body>
 </html>
