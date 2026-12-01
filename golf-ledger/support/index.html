@@ -23,6 +23,63 @@
 <link rel="icon" href="/golf-ledger/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/golf-ledger/apple-touch-icon.png">
 <link rel="stylesheet" href="/golf-ledger/gl.css">
+<!-- FAQPage JSON-LD moved here from /golf-ledger/ (landing v2 has no FAQ). Keep it word for word with the Questions section below. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do I need an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. There is no account and no sign-in."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens to my voice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Speech is turned into text on the iPhone while you record. The audio is never saved. Only the text note is kept with the hole."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which iPhones does it work on?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any iPhone that runs iOS 26. Voice notes work on all of them. On iPhones without Apple Intelligence, short phrases like \"Driver, fairway, 4\" read best."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does it cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your first two rounds are free. After that, a one-time $4.99 in-app purchase lets you keep starting new rounds. No subscription. Family Sharing is on. Saved rounds stay readable with or without the unlock."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What language does it understand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "US English."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it on the App Store?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. Golf Ledger is coming soon to the App Store."
+      }
+    }
+  ]
+}
+</script>
 <style>
   .doc { padding-block: var(--s9) var(--s8); }
   .doc-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s5); row-gap: var(--s4); padding-bottom: var(--s7); border-bottom: 1px solid var(--ink); }
@@ -41,7 +98,7 @@
   .doc-foot { padding-top: var(--s6); display: flex; flex-wrap: wrap; gap: 0 var(--s5); }
   .doc-foot a { font-weight: 600; text-decoration-color: var(--rule); display: inline-flex; align-items: center; min-height: 44px; }
   .doc-foot a:hover { text-decoration-color: currentColor; }
-  /* Same FAQ accordion as /golf-ledger/#faq. Keep the wording in sync with that page and its JSON-LD. */
+  /* FAQ accordion. This page is the only home of the Golf Ledger FAQ; keep the wording in sync with the FAQPage JSON-LD in <head>. */
   .faq { border-top: 1px solid var(--ink); }
   .faq details { border-bottom: 1px solid var(--rule); }
   .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--s4); padding: 18px 0; font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em; }
@@ -94,7 +151,7 @@
 
     <section class="clause" aria-labelledby="s2">
       <h2 id="s2"><span class="n" aria-hidden="true">02</span><span>Questions</span></h2>
-      <!-- Keep this FAQ wording in sync with /golf-ledger/ (index.html #faq and the FAQPage JSON-LD). -->
+      <!-- The Golf Ledger FAQ lives only here (the landing page links to it). Keep this wording in sync with the FAQPage JSON-LD in <head>. -->
       <div class="body faq">
         <details><summary>Do I need an account?</summary><p>No. There is no account and no sign-in.</p></details>
         <details><summary>What happens to my voice?</summary><p>Speech is turned into text on the iPhone while you record. The audio is never saved. Only the text note is kept with the hole.</p></details>
